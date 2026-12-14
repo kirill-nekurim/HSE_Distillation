@@ -1,3 +1,4 @@
 mode,accuracy_pct,p50_s,p95_s,requests_s,peak_gib,weights_gib
 base,100.000,1.751,1.833,0.569,9.744,9.179
 ptq,100.000,2.588,3.891,0.356,6.220,5.655
+ptq_repeat,100.000,1.599,1.612,0.626,,
