@@ -83,16 +83,23 @@ def compress(model):
     return changed
 
 
+def cached_model():
+    from huggingface_hub import hf_hub_download
+
+    # Путь в snapshots сохраняет ревизию. resolve() привёл бы к отдельному blob.
+    config = hf_hub_download(MODEL, "config.json", local_files_only=True)
+    return Path(config).parent
+
+
 def measure(mode):
     import mlx.core as mx
     from mlx_vlm import generate, load
     from mlx_vlm.prompt_utils import apply_chat_template
     from mlx_vlm.utils import load_config
-    from huggingface_hub import snapshot_download
 
     OUT.mkdir(exist_ok=True)
     data = list(scenes())
-    source = snapshot_download(MODEL, local_files_only=True)
+    source = str(cached_model())
     model, processor = load(source)
     mx.eval(model.parameters())
     initial = size(model)
